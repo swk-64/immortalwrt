@@ -1,0 +1,13 @@
+--- a/drivers/net/phy/sfp.c
++++ b/drivers/net/phy/sfp.c
+@@ -639,6 +639,10 @@ static const struct sfp_quirk sfp_quirks
+ 
+ 	SFP_QUIRK_S("ZOERAX", "SFP-2.5G-T", sfp_quirk_oem_2_5g),
+ 	SFP_QUIRK_S("TP-LINK", "TL-SM410U", sfp_quirk_oem_2_5g),
++
++	//ODI DFP-34X-2IY3 can operate at 2500base-x
++	//Make module accessible when optical fiber isn't inserted
++	SFP_QUIRK("ODI", "DFP-34X-2IY3", sfp_quirk_2500basex, sfp_fixup_ignore_los),
+ };
+ 
+ static size_t sfp_strlen(const char *str, size_t maxlen)
